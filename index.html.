@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Imagem Aleatória</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    #random-img { width: 300px; height: 300px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+    #caption { font-size: 1.2em; margin-bottom: 30px; }
+    button { padding: 10px 22px; font-size: 1em; cursor: pointer; border-radius: 8px; border: none; background: #1976d2; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Imagem e legenda aleatória</h1>
+  <img id="random-img" src="" alt="Imagem aleatória">
+  <div id="caption"></div>
+  <button onclick="showRandomImage()">Mostrar imagem aleatória</button>
+
+  <script>
+    // Array de imagens e legendas
+    const images = [
+      { url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb", caption: "Linda paisagem natural" },
+      { url: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca", caption: "Cachorro brincando" },
+      { url: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308", caption: "Cidade à noite" },
+      { url: "https://images.unsplash.com/photo-1498050108023-c5249f4df085", caption: "Trabalho remoto" }
+      // Adicione mais imagens e legendas se quiser
+    ];
+
+    function showRandomImage() {
+      const index = Math.floor(Math.random() * images.length);
+      document.getElementById('random-img').src = images[index].url;
+      document.getElementById('caption').textContent = images[index].caption;
+    }
+
+    // Exibe uma imagem ao carregar
+    showRandomImage();
+  </script>
+</body>
+</html>
